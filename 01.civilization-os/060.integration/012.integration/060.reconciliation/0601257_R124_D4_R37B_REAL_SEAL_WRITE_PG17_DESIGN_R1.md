@@ -1,0 +1,30 @@
+# R124-D4 R37X — 実日sealと隔離正常書込の統合設計 R1
+
+2026-12-20 JST。RELEASE_GATE=HOLD。試験専用。R30旧原本未回収。
+
+## 1. 確認済み根拠
+- R37O R2 AWS報告 R22_R124_D4_R37B_REAL_SEAL_OWNER_PAIR_R2_suhopVQ7.txt、SHA256 d48926fb724effdb566db25f98453212860cd8ff3c8b17bf8a8ee4487b0ac39b。27–64行で6 seal、元署名正規化、owner pair、restart、clone削除 PASS。設計原本 5068d2fac2f5631a919dbbaac2cba92ab7df367c66ea35b4dce7938abd415fbf。派生runner固定 228e0badea32272b92fd52a775c99994ebd59101bbf8f2f92ca860a556d9804a。
+- R37W PG17 R2 AWS報告 R22_R124_D4_R37W_POSITIVE_MVWbpTX6.txt、SHA256 2fc92d6393ef2d4744b922f7b3d5e3fe06cf0de0835a9c60f8c71fc628c623fa。314–324行で有効任命、MFA拒否、INSERT rollback、正常審査承認、正本保護、restart、元fixture復元 PASS。437–460行で既存サービス・RPM・runtime維持、exit 0。395/398/431行の R37P_AUTHORIZED_WRITE=NOT_RUN は旧R37P回帰のscopeであり、新規R37W正常書込4件のPASSとは区別する。設計原本 4605ac1d33ee29b692d26e9b361c577660dd57dff8b137d0a31440f9e5eed914。派生runner固定 6d077a58050475f0493b80fa0226f912b2c05b2b7e3ed5f10091adfb34cfb86f。
+- R37A原本 0d8d07a1b9c20871832d040225fe818ce2a0c883c62ea7aac7c07a95708de640、R33凍結manifest 5bfa238ffa387cb7c649f320a4d37295a31961ad87398b7c9a32da1e9cae7494。既存runnerの原本を上書きしない。
+
+## 2. 実行構成・責任境界（今回の設計判断）
+既存R37W外側runnerの同一SSM実行内で、ホスト共通flockを取得後、R37O R2から派生した独立子runnerを先行実行する。子は親の同じopen file descriptionのlockを継承し、inode照合を行う。R33凍結原本からclone、6 seal、独立署名、両owner元バイト観測、restart比較、輸送未解決拒否を既存条件で実施。子PGを停止してから、検証済みsource/original/seal/receiverバイト（base64）、receiver digest、20項目のevidenceのみを親のroot所有0700一時dir内の0600ファイルへ排他的に引き渡す。秘密鍵・token・署名秘密情報を引き渡さない。子cloneの削除、凍結原本不変、サービス/RPM/runtime不変、hash付き終端ログ・exit 0を親で検証した場合だけ次へ進む。子の結果全文は親SSMに転載せず、安全な固定markerと失敗識別子のみ出力。
+
+親は別のR37W disposable PG17環境を新規作成し、0600から0400へ権限を絞った一時ファイルと親計算SHA256を引き渡す。子PGと親PGは同時稼働させない。R37Wの元fixtureコピー・正規R31任命・専用SQL/TLS・隔離HTTPS Auth・Authority V2・正常書込を維持する。旧negative試験は独立合成roundのまま。正常系のみ実日seal元バイトに変更する。書込前にowner-input adapterがバンドルdigest、厳密base64、全20項目evidenceを既存R37W署名契約で再検証し、一時ファイルを削除する。正常書込では新しい隔離署名鍵と同一roundの審査/承認を生成し、両commit後に独立正本再読、全20項目一致、既存業務データ保護、restart後の行digest一致を確認。実日sealの観測roundと書込roundは別、書込round内のowner pair・review・approvalは同一。模擬鍵は本番署名を意味しない。
+
+## 3. 判定・復旧
+必須marker R37X_OWNER_HANDOFF=PASS、R37X_SEAL_REOBSERVATION=PASS、R37X_REAL_OWNER_WRITE=PASS を追加。旧R37Wの全判定・元fixture復元・旧R31/R36/R37B/R37P回帰・cleanupを維持。親成功名 PASS_R37X_PG17_REAL_SEAL_FIXTURE_WRITE_AND_REGRESSION。失敗時は子の既存cleanup・親の既存cleanupに従い、停止未確認のDBは削除しない。応答不明時は既存pending receiptによる --resume のみ。バンドル本文を端末、SSM、Gitに出力しない。失敗時に停止未確認の隔離dirが残った場合は、通常のHOLDと手動確認の対象。既存サービス・本番DB・本番Auth・権限・凍結原本は変更しない。
+
+## 4. 原本固定・検証
+既存43ファイル（R37W既存31、R37W PG17 package4、R37O R2 package8）を実ローカルとremote両方照合。旧参照設計2本に加えR37O R2・R37W PG17 R2の実バイト照合を必須とする。新規4ファイルのみGit保存。派生runner SHA256 ba1ec78c98d2679aa4ff0f6a50489623ccbd6550b69e1cf36bded4f565161ef2。既存単体117、新規owner input10件、子envelope4件、新規必須SSM marker欠落3件、既存認証/SSM/分割転送/派生runner自己試験、隔離Git保存試験を実施。AWS実PG17統合は配布時未実施。
+
+## 5. 非対象
+実Auth、本番署名鍵、物理DB分離、R37C消費・復旧権限、実行、正常日確定回帰、AWS UIは未完了。隔離承認は本番の承認・隔離解除・配送再開・日次確定・成長再適用を許可しない。RELEASE_GATE=HOLD。
+
+### 新規実装 SHA256
+```text
+2ca064ecf31368f5698d5f3254dc29899c7250d02e57c9f0c8ec5974840cee88  README.md
+366054682369d7dff72c3a1203034d4bd40661a5674bfa52c521d43719d3d092  derive-real-runner.cjs
+76c17452446c133742c3dfdfa811e6be549f001d334c77ad5ba5eba313df7b51  owner-input.mjs
+3ee45916790ce3a231cb96be26d7120ae4ce4316e7949052055cb3fb28ae9e7e  owner-input.test.mjs
+```
