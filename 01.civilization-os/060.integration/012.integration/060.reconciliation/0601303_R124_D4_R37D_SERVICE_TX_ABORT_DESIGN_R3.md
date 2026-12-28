@@ -1,0 +1,21 @@
+# R37D — 独立サービスTX中断・rollback確定通知 R3
+
+## 位置付けと根拠
+
+R37D独立サービス実装R1（設計0601301、設計コミット9e62488f9def9ec0f9ee2c4999059a9c05c1bea0、実装3891a94597365cdc8bce7fc99f0841e8ca40c227）を凍結し、R2のWebサービス一時停止方針を継承する。R2報告SHA256 f9e8d7a2ecd13d5e138b1fb7396b5e57b499cfe1f0d7043f5bd436b45cc400e8、最終SSM 42e5ddba-8b09-4106-9135-a600219dbe02。メモリ463388→588120 KiB、独立8プロセス起動PASS。正常初段の認可負例を含む試験でRESERVATION_UNKNOWN_HOLDとなり失敗。成功側24段階完了ではない。両DB停止、試験環境削除、Web3サービス復元、RPM・IAM不変、本番DB未アクセスを確認。失敗した隔離環境にパッチを重ねない。
+
+既存live-stages-isolated.mjsの認可負例はDENIED_OR_NOT_STARTED_HOLDまたはRESERVATION_ROLLED_BACK_HOLDを要求し、R2はこの判定と同じ形式のassertionで停止した。既存SQLは誤った本人セッションに対し拒否を発生させる。R1 role-ipc.mjsは許可済みsemantic RPC内のSQLエラーでもsocket.destroyし、rollback完了の証拠を返さない。coordinatorはcleanup未確認の場合UNKNOWNとする。SQLSTATE 42501を発生させる合成PGアダプタと実Linux UID/GID・Unix socketを使用し、このR1挙動を再現した。AWS報告には原因SQLSTATEの詳細がなく、同じ経路が実際の唯一の原因かはR3で検証する。
+
+## 責任境界
+
+DBポートの既存finish('ROLLBACK')はCOMMIT未送信で有効なTXの場合にだけ終了可能であり、DBのcommand tagを返す。独立サービスRPCは、許可済み操作の実行中に失敗した場合に限り、同一TXのROLLBACK応答が厳密にROLLBACKであり、接続の終了も成功した場合のみ固定エラーROLLED_BACKを返す。TXを廃棄し、そのsocketではrollback/closeの後処理のみ受け付ける。任意SQL、他ロール、再COMMIT、再利用、同じ操作の自動再送は禁止。明示的なfinish/rollback/closeの失敗、応答消失、接続断、COMMIT不明は確定rollbackに変換しない。読み取り専用サービスは従来の拒否処理を維持する。既存の予約・認可・署名・停止フェンスSQL、資格情報、業務fixture、coordinatorの確定判定は一切変更しない。
+
+監督プロセスはworker stderrを一般転送せず、固定の役割・操作名・ROLLED_BACK/UNKNOWNのみ（1worker最大20行、160文字上限）抽出し、root報告に載せる。エラー本文、SQL、認証情報、署名内容等は表示しない。R2のメモリ閾値384MiB/96MiB、対象3Webサービスの停止と復元、SSM再送禁止を維持する。AWS一括検証は専用R3の計画名前空間とする。既存R1/R2報告および完了計画を保持する。
+
+## 実装・検証
+
+新規overlay package growth-applied-delivery-package-d-service-tx-abort-v1。R1のroot releaseを固定ハッシュから派生生成し、role-ipc.mjsとsupervisor.mjsだけを置換、41モジュールのmanifestを再照合する。R11B fixtureは完全一致。R3 runner SHA256 33761abe93cd20c72300b9a4d7a099972806acddeaeab8b200fe6faa2732554d。旧版再現15/15、修正版15/15、監督・診断12/12、停止復元模擬6/6、AWS必須marker欠落拒否162/162、Bash構文PASS。新規4件のほか既存関係試験を再実行した結果であり、旧930件の全回帰を再実行したという意味ではない。PGは合成アダプタ。実PG17の判定は未実施。
+
+## GO条件
+
+R3の正常・復旧各6段階、負例拒否、再送禁止、署名受付28件、24段階の復旧照合、全回帰マーカー、Webサービス復元・隔離環境削除がAWSでPASSすること。メモリピークの十分性は未確定。実運用のroot、実鍵、本番Auth・本番DB、IAM変更は禁止。正常日回帰とUI試験は別途残る。RELEASE_GATE=HOLD。
