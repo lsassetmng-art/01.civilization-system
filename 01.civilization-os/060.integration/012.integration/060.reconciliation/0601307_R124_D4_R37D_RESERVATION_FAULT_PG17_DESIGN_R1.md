@@ -1,0 +1,14 @@
+# R124 D4 R37D 独立サービス・実DB予約障害境界 R1（2026-12-29）
+
+## 前提・責任境界
+R3 AWS `PASS_R37D_PG17_BUSINESS_SERVICE_ISOLATED_FIXTURE_ONLY`、終了0、SHA256 c69ad0da6b9cc74131bd67b50cfb6a36fa6f713fe1912e7c4c79cf7cfa26c023。正常日 AWS `PASS_R37D_NORMAL_DAY_PG17_ISOLATED`、終了0、SHA256 a93e8917eea8721ad2fd787bcffeb0ee21a3e0e95241914151c229640a266253。CPB3独立回帰は完了、凍結元不変。R3と正常日の再試験は行わない（ただしAWS新規試験ランナーは既存業務回帰も含む）。
+旧R3 runner SHA256 33761abe93cd20c72300b9a4d7a099972806acddeaeab8b200fe6faa2732554d、今回派生 runner SHA256 572b9e0926d5645f900aacee879a6bf8efc3064e5388dec932345d77a5eec233。元SQL・role-db/role-ipc・coordinator・正常runtimeは変更しない。派生fixture broker/supervisor/coordinator-entryに固定fault分岐を追加、独立署名者・6DBロールは既存R3のまま。障害通知は非rootの試験用coordinatorから127.0.0.1に一回限り、固定パス、ランダム256bitトークン。DB資格情報は渡さない。実backend停止は元の隔離fixtureだけが、PG17.11の独立2クラスタ・DB名・既存role/application_name・実TLS・局所operation_receiptロック・XID・epochを検証した後にCivilizationのexact peer backendへ行う。root/運用RPCには本番機能として導入しない。
+
+## 試験
+正常12段階の後、別の2つの合成署名済み審査・承認・intentから、既存認可を通して新しいconsume_intentの予約を行う。異なる操作IDで、最終peer.checkの直前と直後にCivilization側DB backendを終了。固定barrierで順序を確認する。実PGのpg_xact_status、pg_locks、予約行のwriter_xid、完全一致する操作selectorとauthority claim、両OSの実行receipt/attempt不在、署名受付/発行/送信claim不在を別の管理接続で照合。直前は両TX aborted・予約なし、直後はpeer aborted・Persona committed・予約とclaimありと期待する。いずれもRESERVATION_UNKNOWN_HOLD、retry_allowed=false、release=false、execution_authorized=false。復旧読取では実行receipt不在を両OSで確認し、不在を再実行許可と扱わない。旧正常・復旧12段階は維持、追加承認2・予約1・claim1を正確に数え、署名受付28・既存業務receipt24を維持。再起動後の全体hash比較・隔離DB削除・Web3サービス復元を既存ランナーで行う。
+
+## 検証範囲と未完了
+ローカル追加9件（実HTTP・模擬DB）、必須164項目欠落拒否、43 rootコードmanifest、4 stageファイル照合。前回関連69件は保存済み証拠であり今回全930件を再実行していない。初回ESM構文検査のstdinモード不一致は失敗生成物を使用せず修正、再生成した。今回の実PG障害試験は未実行。実測の失敗時はHOLD、隔離環境削除・既存サービス復元。実DBで未確認の期待値をPASSとみなさない。新IPC経路の業務書込先COMMIT要求/応答実TCP切断、逆方向対向喪失、全体停止競合（両fenceおよびPersona管理正本の同一変更照合）は本試験の範囲外。新経路の業務予約境界だけを対象にした分割検証であり、D完了にはしない。正常日単独回帰はPASS済み。AWS UI、本番Auth/DB/root/鍵発行/リリースは別承認。RELEASE_GATE=HOLD。
+
+## 保存
+0601304–0601309に準備設計・正常日設計・障害境界設計・本設計・正常日/独立サービスR3実AWS報告を保存。新規コードはgrowth-applied-delivery-package-d-reservation-fault-v1へ。旧Git HEAD/index不変、独立indexの追加のみ、fast-forward、内容照合。今回の新規AWS報告は次の保存ゲートで別途固定する。

@@ -1,0 +1,18 @@
+# R124 D4 R37D 独立サービス予約障害境界 R2（2026-12-29）
+
+## 現在地と前提
+R3独立8サービス実PG17隔離検証は終了0（0601309、SHA256 c69ad0da6b9cc74131bd67b50cfb6a36fa6f713fe1912e7c4c79cf7cfa26c023）。正常日・CPB3二日回帰は終了0（0601308、SHA256 a93e8917eea8721ad2fd787bcffeb0ee21a3e0e95241914151c229640a266253）。既存Web3サービス復元、原本保持。本番アクセスなし。正常日回帰は再実行しない。
+
+0601307 R1は未配布の歴史的設計草稿。前回の派生原本が永続化されていないため、R2は成功済みR3実行原本から再構成した。R1の派生ハッシュおよび試験数をR2の証拠として扱わない。R1配布スクリプトSHA256 54cb97f63f69e7a1774fdb4791187ca356244145df5587358ace9f32f782cc5d、R3配布スクリプト d0a6d98c5e07d1b36ac206840ed8c66c240a0689891b0e80bd4a5d5e7a50244a、再生成したR3ランナー 33761abe93cd20c72300b9a4d7a099972806acddeaeab8b200fe6faa2732554d。R2派生ランナー 3e9a299c3f1f7200c947b5be3bb433e2aed5d03ad7a4cce5dcde75b88470957b。
+
+## 責任境界
+正常経路の業務SQL、role-db、role-ipc、coordinator、runtimeは凍結。隔離fixture専用の派生coordinator/runtime、root側fixture supervisorの固定入力追加、既存業務fixture内でのみ障害を注入する。任意SQL、秘密鍵、DBパスワードをcoordinatorへ渡さない。固定loopback HTTP、一回限りの256bit token、固定before/afterパス、consume_intent、grant null、prior operation nullのみ。既存fixture管理接続で独立クラスタID・DB名・データディレクトリ・PG17.11を再確認し、限定ログイン、TLS、application_name、backend_start、XID、ShareRowExclusiveLockを照合した唯一のCivilization peer backendだけを終了する。root権限の公開API・実運用障害APIとして実装しない。
+
+## 試験
+旧正常/復旧12段階、旧A/B/C/D回帰を維持。別々の合成署名済み審査/承認/intentを2件作成し、同じ独立8サービスで正常予約を試みる。試験A: Persona最終checkの後、Civilization最終check直前でpeer backend終了。期待: Persona/Civilizationともaborted、予約/claimなし。試験B: 両check成功直後でpeer backend終了。期待: Civilization aborted、Persona committed、予約とoperation claimが厳密一致。両者ともRESERVATION_UNKNOWN_HOLD、retry/release/execution_authorized=false。独立管理接続でpg_xact_status、backend消滅、ロック消失、writer_xid、selector、manifest、expires、authority digestを確認。両側receipt/attempt、Persona署名受付・発行・送信claimなし。復旧読取はNOT_OBSERVED_HOLDで再送不可。予想外のCOMMITTEDは別HOLDを返し、派生runtimeで署名/発行/送信へ進むことは不可。後続の既存停止試験・既存再起動証拠照合を維持。承認8、予約30、権限claim40、他の既存集計は不変（署名受付28、業務receipt24）。
+
+## 検証と安全
+再構成12件のHTTP実通信・合成DB/接続試験PASS、44 root module照合、6 stageファイル展開、Bash/ESM構文検査。旧missing-markerテスト164項目だけでなく、decodeの必須全181項目について一件ずつ欠落を拒否するよう拡張した。既存全930件の再実行ではない。過去の関連69件のtapは保存済み証拠として同梱。Git保存自己試験は隔離bare repositoryで行う。AWS新規実DB試験は未実施であり、期待結果を確定証拠に扱わない。生成時に過去の重複コードのアンカーとstageハッシュ更新の不一致が生じたため、失敗生成物を採用せず修正・再生成。元コード不変。試験中はWeb3サービス停止・復元、同じメモリ安全条件、IAM変更なし。AWS認証のみ先に実施でき、ランナー中の自動ブラウザ認証は禁止。結果不明のSSM再送禁止。実際の障害発生は隔離DBだけ。本番root・鍵・Auth・DB・UI、リリースは別承認。
+
+## 保存と残作業
+0601304〜0601310の設計/実報告7件と新規パッケージgrowth-applied-delivery-package-d-reservation-fault-v2を追加専用の独立index、fast-forward、blob照合で保存。設計保存とコード保存は別コミット、衝突は停止、HEAD/index不変。AWS成功報告は次の保存ゲートで固定する。D残りは独立サービス経由の書込先COMMIT要求/応答切断、逆方向対向喪失、停止競合（両fenceとPersona管理正本の同一変更照合）、AWS UI中心のE。今回の成功だけでD完了とはしない。RELEASE_GATE=HOLD。

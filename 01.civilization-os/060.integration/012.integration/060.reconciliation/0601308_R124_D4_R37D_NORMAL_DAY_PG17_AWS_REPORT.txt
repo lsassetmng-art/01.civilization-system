@@ -1,0 +1,150 @@
+R124_D4_R37D_NORMAL_DAY_PG17_R1
+R21R2_AUTH_CLASSIFIER_UNIT_PASS=14
+2026-12-28T22:39:01+09:00
+MODE=--run
+R23_ENVELOPE_UNIT_PASS=10
+PROFILE_SOURCE_EXISTING_DEPLOYMENT_OPERATOR
+IAM_MUTATION=NONE
+R26_STEP_BYTES=0|11182
+R26_STEP_BYTES=1|1284
+R26_SSM_STEPS=2
+AWS_DEPLOYMENT_ROLE_STS=PASS
+R26_STEP=0
+SSM_COMMAND_ID=58daec51-06fd-4211-8200-1a9e77b3bcbf
+SSM_STATUS=Success
+R26_TRANSFER_PASS=2b4871ffd8eb2f1243c808bee499538e|0|3c9d86032edd40c00a5a2ad4b22f7e68334d586eea18904d9fbad52e114404a4
+R26_STEP=1
+SSM_COMMAND_ID=4fd1fb8e-482f-4c8f-a108-8df1c2f59396
+SSM_STATUS=InProgress
+SSM_STATUS=Success
+R23_SSM_REMOTE=START
+R23R1_SERVICE_STATE_MACHINE=ENABLED
+R26_REUSE_PRIVATE_PG17_RUNTIME=ENABLED
+AWS_INSTANCE_IDENTITY=PASS
+RUN_AS=EXISTING_CIVILIZATION_USER
+HOME_FREE_KIB=28650252
+ROOT_FREE_KIB=28650252
+R37D_DAY_SOURCE_RUNTIME_PINS=PASS
+DEV_SERVICE_STATE|aiworker-os-web.service|before|active|running|main=61878|control=0|result=success
+DEV_SERVICE_STATE|civilization-os-web.service|before|active|running|main=61851|control=0|result=success
+DEV_SERVICE_STATE|civilization-portal.service|before|active|running|main=61820|control=0|result=success
+DEV_SERVICE_BASELINE=PASS
+MEM_GATE_KIB=425492|393216
+DEV_SERVICE_STOP=aiworker-os-web.service
+DEV_SERVICE_STATE|aiworker-os-web.service|quiet|failed|failed|main=0|control=0|result=exit-code
+MEM_AFTER_STOP_KIB=460240
+DEV_SERVICE_STOP=civilization-os-web.service
+DEV_SERVICE_STATE|civilization-os-web.service|quiet|inactive|dead|main=0|control=0|result=success
+MEM_AFTER_STOP_KIB=511544
+DEV_SERVICE_STOP=civilization-portal.service
+DEV_SERVICE_STATE|civilization-portal.service|quiet|failed|failed|main=0|control=0|result=exit-code
+MEM_AFTER_STOP_KIB=579328
+R37D_TEST_WEB_QUIESCENCE=PASS
+D23B_R8=PASS_R8_RECEIVER_EVIDENCE_AND_REAL_TWO_DAY_REGRESSION | finished
+REPORT=/home/civilization/.r28-day/storage/downloads/R22_R124_D4_D2_3B_R8_CkflT7T2.txt
+RELEASE_GATE=HOLD
+R124-D4 D2-3B R8 | receiver observation and real UTC day regression | isolated
+BASELINE_CPB3_R3_SHA256=6fb3db33647aa2e7fbd663d6210c2a57f7f23d6aef7a42b750e56fc02be6b60a
+ORIGINAL_CPB3_FROZEN_NOT_ACCESSED=YES
+QUARANTINE_RESOLUTION_TERMINAL=NOT_IMPLEMENTED
+GOVERNANCE_COINSTALL_FULL_CHAIN=NOT_RUN
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   40G   13G   28G  32% /
+PG_TOOLCHAIN_CANDIDATE=/home/civilization/.r28-day/pgbin
+PG_TOOL_VERSION_postgres=postgres (PostgreSQL) 17.11
+PG_TOOL_VERSION_initdb=initdb (PostgreSQL) 17.11
+PG_TOOL_VERSION_pg_ctl=pg_ctl (PostgreSQL) 17.11
+PG_TOOL_VERSION_psql=psql (PostgreSQL) 17.11
+PG_SELECTED_BINDIR=/home/civilization/.r28-day/pgbin
+PG_SELECTED_VERSION=17.11
+PG_TEST_SCOPE=PG17_ISOLATED
+CPB3_PREVIOUS_31_ARTIFACTS=PASS
+CPB3_FROZEN_STATE_HASHES=PASS
+CAPTURE_UTC_DAY=2026-12-19
+CLOSE_NOT_BEFORE_UTC=2026-12-21
+CLOSE_NOT_BEFORE_JST=2026-12-21 09:00
+CPB3_FREE_KIB=28649972 PHASE=frozen_state_preflight
+CPB3_EXACT_FROZEN_COPY=PASS
+CPB3_ORIGINAL_DB_NEVER_STARTED=YES
+CPB3_FREE_KIB=28649268 PHASE=clone_frozen_state
+waiting for server to start.... done
+server started
+CPB3_EIGHT_FUNCTION_HASHES_ACL=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-receiver-evidence.sql:40: NOTICE:  R8_ACTUAL_APPLIED_RECEIVER_EVIDENCE_CANDIDATE=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-receiver-evidence.sql:40: NOTICE:  R8_MULTI_WIRE_CONFLICT=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-receiver-evidence.sql:40: NOTICE:  R8_ABSENCE_IS_NOT_TERMINAL=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-receiver-evidence.sql:40: NOTICE:  R8_INTERNAL_RECEIPT_ID_COLLISION=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-receiver-evidence.sql:40: NOTICE:  R8_EXACT_KEY_AND_INPUT_REQUIRED=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-receiver-evidence.sql:40: NOTICE:  R8_OWNER_ONLY_ACL=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-quarantine-guards.sql:18: NOTICE:  R8_REAL_SIX_SOURCE_PROOF_BLOCKED_BY_INCIDENT=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/verify-quarantine-guards.sql:41: NOTICE:  R8_REAL_DAY_CLOSE_BLOCKED_AFTER_PROOF=PASS
+R8_ELAPSED_PROBES_ROLLED_BACK=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:33: NOTICE:  CPB3_MISSING_SOURCE_PROOF_DENIED=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:33: NOTICE:  CPB3_ACTUAL_SIX_SOURCE_TWO_DAY_SEALS_AND_PROOFS=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:48: NOTICE:  CPB3_ATOMIC_PARTIAL_AND_ORDINARY_CLOSE_REPLAY=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:59: NOTICE:  CPB3_EXACT_AXES_DAY_LINEAGE_AND_COUNTS=PASS
+CPB3_TWO_DAY_PROOF_AND_MAINTENANCE_ROLLBACK=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:33: NOTICE:  CPB3_MISSING_SOURCE_PROOF_DENIED=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:33: NOTICE:  CPB3_ACTUAL_SIX_SOURCE_TWO_DAY_SEALS_AND_PROOFS=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:48: NOTICE:  CPB3_ATOMIC_PARTIAL_AND_ORDINARY_CLOSE_REPLAY=PASS
+psql:/home/civilization/.r28-day/.d23b-r8-real-day-v1.close.uS5SzkMK/close-day.sql:59: NOTICE:  CPB3_EXACT_AXES_DAY_LINEAGE_AND_COUNTS=PASS
+waiting for server to shut down.... done
+server stopped
+CPB3_FREE_KIB=28647800 PHASE=day_proof_restart
+waiting for server to start.... done
+server started
+CPB3_EIGHT_FUNCTION_HASHES_ACL=PASS
+CPB3_RESTART_PROOF_AND_CLOSE_REPLAY=PASS
+2026-12-19	f	3	2	b7578647030425a0d970cbd42bd2e82805ca56e6d296bcd7e268cdd4c8ddaa52	86dc0cb5-8465-4c79-8a97-1c99a17ea8c4
+2026-12-20	t	0	0	e437a65eb5608ca8dc0c4a60fe3e11dbc51e6116fbdd6d9f8fef2b7c0eecc207	8134992d-a1ee-485c-a05d-df2ee2e00b8d
+2026-12-19	activation_partial	86dc0cb5-8465-4c79-8a97-1c99a17ea8c4	1db08489e9c35b6f76529f46649ad27e649b3b6bf92251f040bffa7858e8d09d	1db08489e9c35b6f76529f46649ad27e649b3b6bf92251f040bffa7858e8d09d
+2026-12-20	ordinary	8134992d-a1ee-485c-a05d-df2ee2e00b8d	1db08489e9c35b6f76529f46649ad27e649b3b6bf92251f040bffa7858e8d09d	0addfb3dcd6e2d9eacc7a8eedda00478da11330766f4151ec8655a0da3117b76
+0	0.418	0	0.99510	0.0255	0.019	0.224910
+waiting for server to shut down.... done
+server stopped
+CPB3_PREVIOUS_31_ARTIFACTS=PASS
+CPB3_EVIDENCE_PATH=/home/civilization/.r28-day/03.civilization-development/00.civilization-deployment/civilization-event-worker/growth-quarantine-evidence-real-day-v1
+CPB3_DISCARD_AFTER_VERIFIED_EVIDENCE_EXPLICIT_ONLY=YES
+CPB3_WORK_CLEANUP=PASS
+CPB3_FROZEN_SOURCE_UNCHANGED=PASS
+CPB3_FROZEN_DB_RETAINED=YES
+PG17_VALIDATION=PASS_ISOLATED
+PG_TEST_SCOPE=PG17_ISOLATED
+COMPATIBILITY_EVIDENCE_SAVED=NO
+PG17_SOURCE_EVIDENCE_SAVED=YES
+FREE_AFTER_KIB=28649848
+FINAL_RESULT=PASS_R8_RECEIVER_EVIDENCE_AND_REAL_TWO_DAY_REGRESSION
+EXIT_CODE=0
+PRODUCTION_DB_CONNECTION=NOT_RUN
+PRODUCTION_DB_WRITE=NOT_RUN
+AWS_DEPLOY=NOT_RUN
+RELEASE_GATE=HOLD
+R37D_DAY_EVIDENCE_SHA256=e294386fefe0a5b10c5e89d57aeb32922b3f93ce6ae123137c8d3f382bf8e723
+R37D_DAY_CLOSE_ASSERTIONS=PASS
+R37D_DAY_PHASE=complete
+R37D_DAY_FROZEN_AND_CLEANUP=PASS
+DEV_SERVICE_STATE|civilization-portal.service|running|active|running|main=67105|control=0|result=success
+DEV_SERVICE_RESTORED=civilization-portal.service
+DEV_SERVICE_STATE|civilization-os-web.service|running|active|running|main=67136|control=0|result=success
+DEV_SERVICE_RESTORED=civilization-os-web.service
+DEV_SERVICE_STATE|aiworker-os-web.service|running|active|running|main=67167|control=0|result=success
+DEV_SERVICE_RESTORED=aiworker-os-web.service
+DEV_SERVICE_STATE|aiworker-os-web.service|final|active|running|main=67167|control=0|result=success
+DEV_SERVICE_STATE|civilization-os-web.service|final|active|running|main=67136|control=0|result=success
+DEV_SERVICE_STATE|civilization-portal.service|final|active|running|main=67105|control=0|result=success
+R23_DEV_SERVICES_RESTORED=PASS
+HOST_RPM_BASELINE=PASS
+R26_R24_RUNTIME_UNCHANGED=PASS
+R27_CONTRIB_RUNTIME_UNCHANGED=PASS
+FINAL_RESULT=PASS_R37D_NORMAL_DAY_PG17_ISOLATED
+PRODUCTION_DB=NOT_ACCESSED
+PRODUCTION_AUTH=NOT_RUN
+AWS_UI=NOT_RUN
+RELEASE_GATE=HOLD
+R23_REMOTE_LOG_HASH=PASS
+R23_VERDICT=PASS
+LOCAL_PHASE=complete
+LOCAL_EXIT_CODE=0
+IAM_MUTATION=NONE
+HOST_PACKAGE_INSTALL=SEE_REMOTE_RESULT
+RELEASE_GATE=HOLD
